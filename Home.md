@@ -6,6 +6,7 @@ The following papers were circulated
 
 - An Automated Pipeline for High-Throughput Label-Free Quantitative Proteomics by Hendrik Weisser, Sven Nahnsen, Jonas Grossmann, Lars Nilse, Andreas Quandt, Hendrik Brauer,Marc Sturm, Erhan Kenar,
 Oliver Kohlbacher, Ruedi Aebersold, and Lars Malmström
+
 ###->20/02/2015
 Project Overview was presented.
 
