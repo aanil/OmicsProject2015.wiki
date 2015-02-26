@@ -11,6 +11,8 @@ Another tool we looked at was OpenMS which can be used to try one of the peak in
 Estimating relative abundances of proteins from shotgun proteomics data - 
 Sean McIlwain, Michael Mathews, Michael S Bereman, Edwin W Rubel, Michael J MacCoss and William Stafford Noble
 
+Note: Found professor's paper as reference for percolator algorithm.
+
 ###->24/02/2015  
 Met up for discussion. The team decided to each select a project pipeline from the literature and discuss on 26/02.
 The following papers were circulated
