@@ -1,3 +1,11 @@
+###->09/03/2015
+
+-Read up on the below paper "A comparative analysis of computational approaches to relative protein quantification using peptide peak intensities in label-free LC-MS proteomics experiments" by Matzke et al. for info on precursor intensity methods.
+
+-Decided we could use an additive approach. 
+
+-Downloaded msStats to work on a linear model. Read up on data formats accepted by it.
+
 ###->01/03/2015
 
 Got the local repository to work! Was much easier than anticipated.
