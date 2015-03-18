@@ -4,7 +4,9 @@ same problems in NSAF
 some estimated pi0 values greater than but none greater than 2
 
 ###->17/03/2015
-
+Started with statistics analysis on emPAI results.
+#####Problem
+*
 emPAI statistics problems . Normalized emPAI. still problems
 
 some estimated Pi0  values greater than 250
@@ -38,7 +40,7 @@ Merge the emPAI values for 2 given runs to compare and do statistical analysis
 python mergeEmpai
 
 #####Problems
-* Group decided not to average the empai values for the 3 replicates in a run so as to tun a t-test. Changed avgEmpai accordingly
+* Group decided not to average the empai values for the 3 replicates in a run so as to run a t-test. Changed avgEmpai accordingly
 
 * Changed mergeEmpai to accomodate 6 values for 2 runs accordingly
 
@@ -76,6 +78,16 @@ sed -i 's/\(\[[0-9]*\]\)//g' ID_1A_qfilt.tsv
 Remove peptide duplicates: Removed duplicated peptides to get the number of unique peptides identified for a protein
 
 awk -F"\t" '!seen[$2]++' ID_1A_qfilt.tsv > 1A_q_dupRem.tsv
+
+###->10/03/2015
+
+*Skip header(NR==1) and remove all peptide readings with NA qvalue in the ftp://iprg_study@ftp.peptideatlas.org/distro/intensity/SkylineIntensities_unique.tsv file
+
+awk -F"\t" '{if(NR==1){print} else if(match($12,"NA")==0) { print $12 }}' SkylineIntensities_unique.tsv>inter.tsv
+
+*Changed qvalue filter in the awk. It was not accounting for values with exponential notation (xxxE-yyy)
+
+awk -F"\t" '{if(NR==1){print} else if(sprintf("%.8f",$12)<0.01) { print }}' inter.tsv >filtered_intensities.tsv
 
 ###->09/03/2015
 
