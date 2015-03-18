@@ -34,6 +34,7 @@ Started with statistics analysis on emPAI results.
 Normalized Spectral Abundance Factor
 
 * calculated as the number of spectral counts (SpC) identifying a protein, divided by the protein’s length (L), divided by the sum of SpC/L for all proteins in the experiment
+
 #####NSAF
 ######Step 1
 Run to get peptide counts for each protein
