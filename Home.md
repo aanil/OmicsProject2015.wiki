@@ -1,3 +1,51 @@
+###->18/03/2015
+same problems in NSAF 
+
+some estimated pi0 values greater than but none greater than 2
+
+###->17/03/2015
+
+emPAI statistics problems . Normalized emPAI. still problems
+
+some estimated Pi0  values greater than 250
+
+Tried NSAF
+
+###->13/03/2015
+
+###->12/03/2015
+Met up with Prof. Käll at Scilife to discuss the project. He recommended us to look at the log of the intensity values that we calculated with formula
+ 
+(sum to number of peptides (log(mean of peptide i in run 1/mean of peptide i in run 2))/ number of peptides
+
+He also suggested that we try emPAI(Exponentially modified protein abundance index) as a measure of spectral counts.
+
+Started working on calculating emPAI. 
+
+#####emPAI
+######Step 0
+
+Downloaded the ftp://iprg_study@ftp.peptideatlas.org/distro/fasta/iPRG2015.fasta file for the protein sequence and length. 
+
+Used the trpsin digest python script from https://github.com/yafeng/trypsin to get a list of peptides from the digestion of the proteins in the fasta file. This script was developed by Yafeng Zhu(http://ki.se/people/yafzhu), a Ph. D. student at Karolinska. 
+
+The output list contains protein ID in the first column and corresponding tryptic peptides in the second column calculated with a miss cleavage of 1.
+
+######Step 1
+Filter: get only the peptide measurements for which the q value was less than 0.01. The ID files were downloaded from ftp://ftp.peptideatlas.org/distro/id/tsv/
+
+ awk -F"\t" '{if(NR==1){print} else if(sprintf("%.8f",$10)<0.01) { print }}' ID_1A.tsv > ID_1A_qfilt.tsv
+
+######Step 2
+Remove [0-9] modification sites in peptides for comparison against digested peptides: some peptides have amino acid modifications in square brackets.
+
+sed -i 's/\(\[[0-9]*\]\)//g' ID_1A_qfilt.tsv
+
+######Step3
+Remove peptide duplicates: Removed duplicated peptides to get the number of unique peptides identified for a protein
+
+awk -F"\t" '!seen[$2]++' ID_1A_qfilt.tsv > 1A_q_dupRem.tsv
+
 ###->09/03/2015
 
 -Read up on the below paper "A comparative analysis of computational approaches to relative protein quantification using peptide peak intensities in label-free LC-MS proteomics experiments" by Matzke et al. for info on precursor intensity methods.
