@@ -6,13 +6,21 @@ some estimated pi0 values greater than but none greater than 2
 ###->17/03/2015
 Started with statistics analysis on emPAI results.
 #####Problems and possible solutions
+
 *A lot of p value scores were 1.
+
 *A lot of q value scores gave division by zeero error 
+
 *pi0 values generated from p values had an upper limit of just above 250.
+
 *Found out there could be problems with excel t.test if data was in multiple columns->modified the mergeEmpai script to use the scipy.stats.ttest_ind() function to run the ttest in python.
+
 *Got the similar range of pi0 values from python ttest so turned to other methods.
+
 *To see if the problem was due to not normalizing the empai, decided to normalize the empai scores were by dividing individual empai score with sum of all empai scores from a replicate in a sample
+
 * Changed the empai script accordingly and ran empai->avgEmpai->mergeEmpai to get new file for t-test
+
 . still problems
 
 
