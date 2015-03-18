@@ -22,6 +22,8 @@ Started with statistics analysis on emPAI results.
 * Changed the empai script accordingly and ran empai->avgEmpai->mergeEmpai to get new file for t-test
 
 * Got the below graph for p-value vs pi0 plot
+![emPAI plot ](https://github.com/aanil/OmicsProject2015/blob/master/Images/emPaiPlot.png)
+
 . still problems
 
 
