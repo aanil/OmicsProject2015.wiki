@@ -3,6 +3,8 @@ same problems in NSAF
 
 some estimated pi0 values greater than but none greater than 2
 
+![NSAF plot](https://github.com/aanil/OmicsProject2015/blob/master/Images/nsafPlot.png)
+
 ###->17/03/2015
 Started with statistics analysis on emPAI results.
 #####Problems and possible solutions
