@@ -29,7 +29,7 @@ Started with statistics analysis on emPAI results.
 . still problems
 
 
-*Tried NSAF to see if the problems could be resolved
+* Tried NSAF to see if the problems could be resolved
 
 Normalized Spectral Abundance Factor
 
