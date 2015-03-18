@@ -5,13 +5,39 @@ some estimated pi0 values greater than but none greater than 2
 
 ###->17/03/2015
 Started with statistics analysis on emPAI results.
-#####Problem
-*
-emPAI statistics problems . Normalized emPAI. still problems
+#####Problems and possible solutions
+*A lot of p value scores were 1.
+*A lot of q value scores gave division by zeero error 
+*pi0 values generated from p values had an upper limit of just above 250.
+*Found out there could be problems with excel t.test if data was in multiple columns->modified the mergeEmpai script to use the scipy.stats.ttest_ind() function to run the ttest in python.
+*Got the similar range of pi0 values from python ttest so turned to other methods.
+*To see if the problem was due to not normalizing the empai, decided to normalize the empai scores were by dividing individual empai score with sum of all empai scores from a replicate in a sample
+* Changed the empai script accordingly and ran empai->avgEmpai->mergeEmpai to get new file for t-test
+. still problems
 
-some estimated Pi0  values greater than 250
 
-Tried NSAF
+*Tried NSAF to see if the problems could be resolved
+
+#####NSAF
+######Step 1
+Run to get peptide counts for each protein
+
+awk -F"\t" '{if(sprintf("%.8f",$10)<0.01) { print $8 }}' ID_1A.tsv |awk -F, '!z[$1]++{ a[$1]=$0; } END {for (i in a) printf("%s\t%s\n",a[i], z[i])}'>1A_nsaf_fil.tsv
+
+######Step 2
+Run the python script to calculate the nsaf for 1 replicate of a sample
+
+python nsaf
+
+######Step 3
+Run the python script to merge the nsaf of 3 replicates of a sample into one file. Replace file names
+
+python avgEmpai
+
+######Step 4
+Run the python script to merge the nsaf of 2 samples into one file. Input from avgEmpai. Replace file names
+
+python mergeEmpai 
 
 ###->13/03/2015
 
