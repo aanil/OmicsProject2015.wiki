@@ -28,7 +28,7 @@ Calculate empai for each replicate in each run: Change the file names in the pyt
 python empai
 
 ######Step 6
-Calculate average empai for each sample: Average the empai score for 3 replicates of 1 sample. The proteins not common to all 33 replicates were discarded
+Calculate average empai for each sample: Average the empai score for 3 replicates of 1 sample. The proteins not common to all 3 replicates were discarded
 
 python avgEmpai
 
