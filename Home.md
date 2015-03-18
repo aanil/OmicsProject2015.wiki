@@ -9,7 +9,7 @@ Started with statistics analysis on emPAI results.
 
 * A lot of p value scores were 1.
 
-* A lot of q value scores gave division by zeero error 
+* A lot of q value scores gave division by zero error 
 
 * pi0 values generated from p values had an upper limit of just above 250.
 
