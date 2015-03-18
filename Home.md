@@ -32,6 +32,15 @@ Calculate average empai for each sample: Average the empai score for 3 replicate
 
 python avgEmpai
 
+######Step 7
+Merge the emPAI values for 2 given runs to compare and do statistical analysis 
+
+python mergeEmpai
+
+#####Problems
+* Group decided not to average the empai values for the 3 replicates in a run so as to tun a t-test. Changed avgEmpai accordingly
+
+* Changed mergeEmpai to accomodate 6 values for 2 runs accordingly
 
 ###->12/03/2015
 Met up with Prof. Käll at Scilife to discuss the project. He recommended us to look at the log of the intensity values that we calculated with formula
