@@ -13,6 +13,26 @@ Tried NSAF
 
 ###->13/03/2015
 
+Continued working on emPAI
+
+#####emPAI
+######Step 4
+Count Observed peptides: counted the number of unique peptides identified for each protein
+
+awk -F"\t" '{print $8}' 1A_q_dupRem.tsv|awk -F, '!z[$1]++{a[$1]=$0;} END { for (i in a) printf("%s\t%s\n", a[i], z[i])}'>1A_countObserved.tsv
+
+
+######Step 5
+Calculate empai for each replicate in each run: Change the file names in the python script 'empai'. The script is given in the folder.
+
+python empai
+
+######Step 6
+Calculate average empai for each sample: Average the empai score for 3 replicates of 1 sample. The proteins not common to all 33 replicates were discarded
+
+python avgEmpai
+
+
 ###->12/03/2015
 Met up with Prof. Käll at Scilife to discuss the project. He recommended us to look at the log of the intensity values that we calculated with formula
  
@@ -21,6 +41,8 @@ Met up with Prof. Käll at Scilife to discuss the project. He recommended us to 
 He also suggested that we try emPAI(Exponentially modified protein abundance index) as a measure of spectral counts.
 
 Started working on calculating emPAI. 
+
+empAI_(prot) = 10exp(number of observed/number of observable peptides) - 1
 
 #####emPAI
 ######Step 0
