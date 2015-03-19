@@ -1,9 +1,16 @@
 ###->18/03/2015
-same problems in NSAF 
 
-some estimated pi0 values greater than but none greater than 2
+*Same Problems with Pi0 in NSAF with some estimated pi0 values greater than but none greater than 2.
 
 ![NSAF plot](https://github.com/aanil/OmicsProject2015/blob/master/Images/nsafPlot.png)
+
+*On checking q values, found 2 proteins that are differentially expressed with a q value of less than 0.01.
+ (These were in Sample 1 versus Sample 3  and Sample 2 versus Sample 3, one each).
+
+*Interesting thing to find - what could be done differently to improve this abysmal performance of the two spectral counting methods when compared against the results got from the method starting from precursor intensity?
+
+*Completed the poster and uploaded to shared folder.
+
 
 ###->17/03/2015
 Started with statistics analysis on emPAI results.
@@ -26,8 +33,7 @@ Started with statistics analysis on emPAI results.
 * Got the below graph for p-value vs pi0 plot
 ![emPAI plot ](https://github.com/aanil/OmicsProject2015/blob/master/Images/emPaiPlot.png)
 
-. still problems
-
+*On checking q values, found no values having a q value less than 0.01
 
 * Tried NSAF to see if the problems could be resolved
 
