@@ -17,6 +17,13 @@
 
 + module load biopython (has many biopy versions but works without specifying any).
 
+######Python tips
++ Dictionaries make a great data format for storing data with the structure (key, value). Worked great for creating key lists and merging key lists with set functions. (Is it memory heavy?)
+
+######MobaXterm
+
+Hot! SFTP browser and various other bells and whistles!
+
 
 ###->17/03/2015
 Started with statistics analysis on emPAI results.
