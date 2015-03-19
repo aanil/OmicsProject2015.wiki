@@ -2,7 +2,7 @@
 
 * Same Problems with Pi0 in NSAF with some estimated pi0 values greater than but none greater than 2.
 
-![NSAF plot](https://github.com/aanil/OmicsProject2015/blob/master/Images/nsafPlot.png)
+![NSAF plot](https://github.com/aanil/OmicsProject2015/blob/master/data/Images/nsafPlot.png)
 
 * On checking q values, found 2 proteins that are differentially expressed with a q value of less than 0.01.
  (These were in Sample 1 versus Sample 3  and Sample 2 versus Sample 3, one each).
@@ -47,7 +47,7 @@ Started with statistics analysis on emPAI results.
 * Changed the empai script accordingly and ran empai->avgEmpai->mergeEmpai to get new file for t-test
 
 * Got the below graph for p-value vs pi0 plot
-![emPAI plot ](https://github.com/aanil/OmicsProject2015/blob/master/Images/emPaiPlot.png)
+![emPAI plot ](https://github.com/aanil/OmicsProject2015/blob/master/data/Images/emPaiPlot.png)
 
 * On checking q values, found no values having a q value less than 0.01
 
