@@ -24,6 +24,9 @@
 
 Hot! SFTP browser and various other bells and whistles!
 
+######GitHUb
+
+Useful resource for beginners - http://guides.railsgirls.com/github/
 
 ###->17/03/2015
 Started with statistics analysis on emPAI results.
