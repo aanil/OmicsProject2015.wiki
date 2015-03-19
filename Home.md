@@ -144,20 +144,21 @@ Remove peptide duplicates: Removed duplicated peptides to get the number of uniq
 
     awk -F"\t" '{if(NR==1){print} else if(sprintf("%.8f",$12)<0.01) { print }}' inter.tsv >filtered_intensities.tsv
 
+*Used above to refilter SkylineIntensities_unique.tsv to get correct q values.
 
 * Tried to find out how to include math equations in Github. It needs something called Mathjax. Tried to figure it out but couldn't get a hold on it. Learn it later when I have time
 
 ###->09/03/2015
 
--Read up on the below paper "A comparative analysis of computational approaches to relative protein quantification using peptide peak intensities in label-free LC-MS proteomics experiments" by Matzke et al. for info on precursor intensity methods.
+- Read up on the below paper "A comparative analysis of computational approaches to relative protein quantification using peptide peak intensities in label-free LC-MS proteomics experiments" by Matzke et al. for info on precursor intensity methods.
 
--Decided we could use an additive approach. 
+- Decided we could use an additive approach. 
 
--Downloaded msStats to work on a linear model. Read up on data formats accepted by it.
+- Downloaded msStats to work on a linear model. Read up on data formats accepted by it.
 
--Downloaded R to machine to load the msStats module on it. Loaded it. 
+- Downloaded R to machine to load the msStats module on it. Loaded it. 
 
--This is the function to use for processing the data as preliminary step. Played around with it.
+- This is the function to use for processing the data as preliminary step. Played around with it.
 
 dataProcess(a, logTrans=2, normalization="equalizeMedians",nameStandards=NULL, betweenRunInterferenceScore=FALSE,fillIncompleteRows=FALSE,FeatureSelection=FALSE,lambda=seq(0,1.4,0.1),eta=0.05, address="")	
 
