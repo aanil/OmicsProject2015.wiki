@@ -11,7 +11,7 @@
 
 * Completed the poster and uploaded to shared folder.
 
-Steps to import biopython on uppmax(avoid getting import error) 
+######Steps to import biopython on uppmax(avoid getting import error) 
 
 + module load bioinfo-tools
 
