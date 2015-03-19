@@ -1,15 +1,21 @@
 ###->18/03/2015
 
-*Same Problems with Pi0 in NSAF with some estimated pi0 values greater than but none greater than 2.
+* Same Problems with Pi0 in NSAF with some estimated pi0 values greater than but none greater than 2.
 
 ![NSAF plot](https://github.com/aanil/OmicsProject2015/blob/master/Images/nsafPlot.png)
 
-*On checking q values, found 2 proteins that are differentially expressed with a q value of less than 0.01.
+* On checking q values, found 2 proteins that are differentially expressed with a q value of less than 0.01.
  (These were in Sample 1 versus Sample 3  and Sample 2 versus Sample 3, one each).
 
-*Interesting thing to find - what could be done differently to improve this abysmal performance of the two spectral counting methods when compared against the results got from the method starting from precursor intensity?
+* Interesting thing to find - what could be done differently to improve this abysmal performance of the two spectral counting methods when compared against the results got from the method starting from precursor intensity?
 
-*Completed the poster and uploaded to shared folder.
+* Completed the poster and uploaded to shared folder.
+
+Steps to import biopython on uppmax(avoid getting import error) 
+
++ module load bioinfo-tools
+
++ module load biopython (has many biopy versions but works without specifying any).
 
 
 ###->17/03/2015
@@ -33,7 +39,7 @@ Started with statistics analysis on emPAI results.
 * Got the below graph for p-value vs pi0 plot
 ![emPAI plot ](https://github.com/aanil/OmicsProject2015/blob/master/Images/emPaiPlot.png)
 
-*On checking q values, found no values having a q value less than 0.01
+* On checking q values, found no values having a q value less than 0.01
 
 * Tried NSAF to see if the problems could be resolved
 
@@ -138,6 +144,9 @@ awk -F"\t" '{if(NR==1){print} else if(match($12,"NA")==0) { print $12 }}' Skylin
 
 awk -F"\t" '{if(NR==1){print} else if(sprintf("%.8f",$12)<0.01) { print }}' inter.tsv >filtered_intensities.tsv
 
+
+* Tried to find out how to include math equations in Github. It needs something called Mathjax. Tried to figure it out but couldn't get a hold on it. Learn it later when I have time
+
 ###->09/03/2015
 
 -Read up on the below paper "A comparative analysis of computational approaches to relative protein quantification using peptide peak intensities in label-free LC-MS proteomics experiments" by Matzke et al. for info on precursor intensity methods.
@@ -145,6 +154,12 @@ awk -F"\t" '{if(NR==1){print} else if(sprintf("%.8f",$12)<0.01) { print }}' inte
 -Decided we could use an additive approach. 
 
 -Downloaded msStats to work on a linear model. Read up on data formats accepted by it.
+
+-Downloaded R to machine to load the msStats module on it. Loaded it. 
+
+-This is the function to use for processing the data as preliminary step. Played around with it.
+
+dataProcess(a, logTrans=2, normalization="equalizeMedians",nameStandards=NULL, betweenRunInterferenceScore=FALSE,fillIncompleteRows=FALSE,FeatureSelection=FALSE,lambda=seq(0,1.4,0.1),eta=0.05, address="")	
 
 ###->01/03/2015
 
