@@ -118,7 +118,7 @@ He also suggested that we try emPAI(Exponentially modified protein abundance ind
 
 Started working on calculating emPAI. 
 
-empAI_(prot) = 10exp(number of observed/number of observable peptides) - 1
+empAI~(prot) = 10^(number of observed/number of observable peptides) - 1
 
 #####emPAI
 ######Step 0
