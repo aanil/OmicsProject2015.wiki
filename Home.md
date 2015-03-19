@@ -51,22 +51,22 @@ Normalized Spectral Abundance Factor
 ######Step 1
 Run to get peptide counts for each protein
 
-awk -F"\t" '{if(sprintf("%.8f",$10)<0.01) { print $8 }}' ID_1A.tsv |awk -F, '!z[$1]++{ a[$1]=$0; } END {for (i in a) printf("%s\t%s\n",a[i], z[i])}'>1A_nsaf_fil.tsv
+    awk -F"\t" '{if(sprintf("%.8f",$10)<0.01) { print $8 }}' ID_1A.tsv |awk -F, '!z[$1]++{ a[$1]=$0; } END {for (i in a) printf("%s\t%s\n",a[i], z[i])}'>1A_nsaf_fil.tsv
 
 ######Step 2
 Run the python script to calculate the nsaf for 1 replicate of a sample
 
-python nsaf
+    python nsaf
 
 ######Step 3
 Run the python script to merge the nsaf of 3 replicates of a sample into one file. Replace file names
 
-python avgEmpai
+    python avgEmpai
 
 ######Step 4
 Run the python script to merge the nsaf of 2 samples into one file. Input from avgEmpai. Replace file names
 
-python mergeEmpai 
+    python mergeEmpai 
 
 ###->13/03/2015
 
@@ -76,23 +76,23 @@ Continued working on emPAI
 ######Step 4
 Count Observed peptides: counted the number of unique peptides identified for each protein
 
-awk -F"\t" '{print $8}' 1A_q_dupRem.tsv|awk -F, '!z[$1]++{a[$1]=$0;} END { for (i in a) printf("%s\t%s\n", a[i], z[i])}'>1A_countObserved.tsv
+    awk -F"\t" '{print $8}' 1A_q_dupRem.tsv|awk -F, '!z[$1]++{a[$1]=$0;} END { for (i in a) printf("%s\t%s\n", a[i], z[i])}'>1A_countObserved.tsv
 
 
 ######Step 5
 Calculate empai for each replicate in each run: Change the file names in the python script 'empai'. The script is given in the folder.
 
-python empai
+    python empai
 
 ######Step 6
 Calculate average empai for each sample: Average the empai score for 3 replicates of 1 sample. The proteins not common to all 3 replicates were discarded
 
-python avgEmpai
+    python avgEmpai
 
 ######Step 7
 Merge the emPAI values for 2 given runs to compare and do statistical analysis 
 
-python mergeEmpai
+    python mergeEmpai
 
 #####Problems
 * Group decided not to average the empai values for the 3 replicates in a run so as to run a t-test. Changed avgEmpai accordingly
@@ -122,27 +122,27 @@ The output list contains protein ID in the first column and corresponding trypti
 ######Step 1
 Filter: get only the peptide measurements for which the q value was less than 0.01. The ID files were downloaded from ftp://ftp.peptideatlas.org/distro/id/tsv/
 
- awk -F"\t" '{if(NR==1){print} else if(sprintf("%.8f",$10)<0.01) { print }}' ID_1A.tsv > ID_1A_qfilt.tsv
+     awk -F"\t" '{if(NR==1){print} else if(sprintf("%.8f",$10)<0.01) { print }}' ID_1A.tsv > ID_1A_qfilt.tsv
 
 ######Step 2
 Remove [0-9] modification sites in peptides for comparison against digested peptides: some peptides have amino acid modifications in square brackets.
 
-sed -i 's/\(\[[0-9]*\]\)//g' ID_1A_qfilt.tsv
+    sed -i 's/\(\[[0-9]*\]\)//g' ID_1A_qfilt.tsv
 
 ######Step3
 Remove peptide duplicates: Removed duplicated peptides to get the number of unique peptides identified for a protein
 
-awk -F"\t" '!seen[$2]++' ID_1A_qfilt.tsv > 1A_q_dupRem.tsv
+    awk -F"\t" '!seen[$2]++' ID_1A_qfilt.tsv > 1A_q_dupRem.tsv
 
 ###->10/03/2015
 
 *Skip header(NR==1) and remove all peptide readings with NA qvalue in the ftp://iprg_study@ftp.peptideatlas.org/distro/intensity/SkylineIntensities_unique.tsv file
 
-awk -F"\t" '{if(NR==1){print} else if(match($12,"NA")==0) { print $12 }}' SkylineIntensities_unique.tsv>inter.tsv
+    awk -F"\t" '{if(NR==1){print} else if(match($12,"NA")==0) { print $12 }}' SkylineIntensities_unique.tsv>inter.tsv
 
 *Changed qvalue filter in the awk. It was not accounting for values with exponential notation (xxxE-yyy)
 
-awk -F"\t" '{if(NR==1){print} else if(sprintf("%.8f",$12)<0.01) { print }}' inter.tsv >filtered_intensities.tsv
+    awk -F"\t" '{if(NR==1){print} else if(sprintf("%.8f",$12)<0.01) { print }}' inter.tsv >filtered_intensities.tsv
 
 
 * Tried to find out how to include math equations in Github. It needs something called Mathjax. Tried to figure it out but couldn't get a hold on it. Learn it later when I have time
@@ -175,7 +175,7 @@ Normalized count - Peptide count/ Protein Length for each protein.
 
 The tsv files (~ID_1A.tsv and so on) were parsed with the foll awk command.
 
-awk -F"\t" '$10<0.01 { print $8 }' ID_1A.tsv |awk -F, '!z[$1]++{ a[$1]=$0; } END {for (i in a) printf("%s\t%s\n",a[i], z[i])}'>ID_1A_fil.tsv and 
+    awk -F"\t" '$10<0.01 { print $8 }' ID_1A.tsv |awk -F, '!z[$1]++{ a[$1]=$0; } END {for (i in a) printf("%s\t%s\n",a[i], z[i])}'>ID_1A_fil.tsv and 
 
 It extracts the protein name based on its qvalue being less than 0.01 then pipes it to another awk snippet which enumerates on protein name, deletes duplicates and writes the output to fileName_fil.tsv file.
 
