@@ -2,6 +2,8 @@
 
 * Uploaded poster to doc directory as well as main.
 
+* "The more the merrier in high-throughput biology". I think this is what I should post.
+
 #####Some programming tips learned from the project
 
 ######Steps to import biopython on uppmax(avoid getting import error) 
@@ -20,6 +22,7 @@ Hot! SFTP browser and various other bells and whistles!
 ######GitHub
 
 Useful resource for beginners - http://guides.railsgirls.com/github/
+
 
 ###->20/03/2015
 
