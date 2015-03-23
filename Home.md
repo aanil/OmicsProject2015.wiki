@@ -17,7 +17,7 @@
 
 Hot! SFTP browser and various other bells and whistles!
 
-######GitHUb
+######GitHub
 
 Useful resource for beginners - http://guides.railsgirls.com/github/
 
