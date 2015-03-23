@@ -1,15 +1,5 @@
-###->18/03/2015
-
-* Same Problems with Pi0 in NSAF with some estimated pi0 values greater than but none greater than 2.
-
-![NSAF plot](https://github.com/aanil/OmicsProject2015/blob/master/data/Images/nsafPlot.png)
-
-* On checking q values, found 2 proteins that are differentially expressed with a q value of less than 0.01.
- (These were in Sample 1 versus Sample 3  and Sample 2 versus Sample 3, one each).
-
-* Interesting thing to find - what could be done differently to improve this abysmal performance of the two spectral counting methods when compared against the results got from the method starting from precursor intensity?
-
-* Completed the poster and uploaded to shared folder.
+###->22/03/2015
+#####Some programming tips learned from the project
 
 ######Steps to import biopython on uppmax(avoid getting import error) 
 
@@ -27,6 +17,25 @@ Hot! SFTP browser and various other bells and whistles!
 ######GitHUb
 
 Useful resource for beginners - http://guides.railsgirls.com/github/
+
+###->20/03/2015
+Presented poster
+
+###->18/03/2015
+
+* Same Problems with Pi0 in NSAF with some estimated pi0 values greater than but none greater than 2.
+
+![NSAF plot](https://github.com/aanil/OmicsProject2015/blob/master/data/Images/nsafPlot.png)
+
+* On checking q values, found 2 proteins that are differentially expressed with a q value of less than 0.01.
+ (These were in Sample 1 versus Sample 3  and Sample 2 versus Sample 3, one each).
+
+* James had the idea that if the proteins were spiked in different quantities, how can we say that some proteins do not have a zero concentration in some samples? Zero is a valid concentration. So is our elimination of all the proteins that are not common between samples correct?  It is intruiging to think about but then we have to consider all the readings that we filtered out in the beginning based on their q-values. What if the q-value had for the reading of that peptide was low in one sample and high in another? 
+
+* Interesting thing to find - what could be done differently to improve this insensitive performance of the two spectral counting methods when compared against the results got from the method starting from precursor intensity?
+
+* Completed the poster and uploaded to shared folder.
+
 
 ###->17/03/2015
 Started with statistics analysis on emPAI results.
